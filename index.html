@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Multi-Sensor Environmental & Security Node</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <meta name="description" content="Multi-Sensor Environmental & Security Node - real-time dashboard" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MSEN</div>
+    <nav class="nav">
+      <button data-route="home" class="active">Home</button>
+      <button data-route="description">Full Description</button>
+      <button data-route="live">Live Data</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="page">
+      <div class="hero-left">
+        <h1 class="hero-title">Multi-Sensor Environmental &amp; Security Node</h1>
+        <p class="hero-sub">A smart home hub that monitors temperature, humidity, light, gas, distance, and motion — with realtime alerts and logging.</p>
+        <div class="cta-row">
+          <button class="btn primary" data-route="live">View Live Data →</button>
+          <button class="btn ghost" data-route="description">Read Full Description</button>
+        </div>
+      </div>
+
+      <div class="circuit-panel" aria-label="Animated circuit visualization">
+        <div class="circuit-shell">
+          <div class="circuit-title">system://sensor-grid</div>
+          <svg class="circuit-svg" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="circuitGlow" x1="0" x2="1">
+                <stop offset="0%" stop-color="#00f39a" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#00f39a" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#00f39a" stop-opacity="0.2" />
+              </linearGradient>
+              <radialGradient id="coreGlow">
+                <stop offset="0%" stop-color="#7fffd4" stop-opacity="1" />
+                <stop offset="45%" stop-color="#00f39a" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#00f39a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect x="0" y="0" width="760" height="520" rx="16" fill="#04150f" stroke="#0a4" stroke-opacity="0.55" />
+
+            <g class="circuit-grid">
+              <path d="M40 70 H720" />
+              <path d="M40 140 H720" />
+              <path d="M40 210 H720" />
+              <path d="M40 280 H720" />
+              <path d="M40 350 H720" />
+              <path d="M40 420 H720" />
+              <path d="M90 40 V480" />
+              <path d="M220 40 V480" />
+              <path d="M350 40 V480" />
+              <path d="M480 40 V480" />
+              <path d="M610 40 V480" />
+            </g>
+
+            <g class="circuit-traces">
+              <path d="M110 115 H210 V175 H335" />
+              <path d="M110 185 H260 V250 H390" />
+              <path d="M110 255 H190 V315 H330" />
+              <path d="M110 325 H235 V375 H405" />
+              <path d="M610 145 H520 V210 H410" />
+              <path d="M610 225 H510 V295 H420" />
+              <path d="M610 305 H515 V360 H445" />
+              <path d="M610 385 H500 V430 H405" />
+            </g>
+
+            <g class="circuit-nodes">
+              <circle cx="110" cy="115" r="9" />
+              <circle cx="110" cy="185" r="9" />
+              <circle cx="110" cy="255" r="9" />
+              <circle cx="110" cy="325" r="9" />
+              <circle cx="610" cy="145" r="9" />
+              <circle cx="610" cy="225" r="9" />
+              <circle cx="610" cy="305" r="9" />
+              <circle cx="610" cy="385" r="9" />
+              <circle cx="335" cy="175" r="6" />
+              <circle cx="390" cy="250" r="6" />
+              <circle cx="330" cy="315" r="6" />
+              <circle cx="405" cy="375" r="6" />
+              <circle cx="410" cy="210" r="6" />
+              <circle cx="420" cy="295" r="6" />
+              <circle cx="445" cy="360" r="6" />
+              <circle cx="405" cy="430" r="6" />
+            </g>
+
+            <g transform="translate(380 260)">
+              <circle r="72" class="core-ring ring-a" />
+              <circle r="112" class="core-ring ring-b" />
+              <circle r="154" class="core-ring ring-c" />
+              <circle r="48" fill="url(#coreGlow)" />
+              <circle r="14" class="core-dot" />
+              <path d="M0 -175 L18 -145 L0 -112 L-18 -145 Z" class="spinner-blade blade-1" />
+              <path d="M175 0 L145 18 L112 0 L145 -18 Z" class="spinner-blade blade-2" />
+              <path d="M0 175 L18 145 L0 112 L-18 145 Z" class="spinner-blade blade-3" />
+              <path d="M-175 0 L-145 18 L-112 0 L-145 -18 Z" class="spinner-blade blade-4" />
+            </g>
+
+            <g class="status-boxes">
+              <rect x="64" y="56" width="176" height="46" rx="8" />
+              <rect x="520" y="56" width="176" height="46" rx="8" />
+              <rect x="64" y="418" width="176" height="46" rx="8" />
+              <rect x="520" y="418" width="176" height="46" rx="8" />
+            </g>
+
+            <g class="status-text">
+              <text x="84" y="86">Temp / Humidity</text>
+              <text x="540" y="86">Gas / Light</text>
+              <text x="84" y="448">Distance</text>
+              <text x="540" y="448">Motion</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="description" class="page hidden">
+      <h2>Project — Technical Description</h2>
+      <p>This Integrated Smart Hub is a real-time environmental monitoring and physical security system built on the Arduino UNO platform. It aggregates analog and digital data from multiple sensors and triggers automated responses.</p>
+
+      <h3>Core Functionality</h3>
+      <ul>
+        <li><strong>Climate &amp; Air Quality:</strong> DHT22 for temp/humidity; MQ2 for gas/smoke with red LED alarm.</li>
+        <li><strong>Dynamic Lighting:</strong> LDR for brightness, white LED nightlight on low lux.</li>
+        <li><strong>Intrusion Detection:</strong> HC-SR04 ultrasonic & PIR motion with yellow LED security indicator.</li>
+        <li><strong>Data Logging:</strong> Serial prints locally and optional Firebase RTDB upload via ESP32.</li>
+      </ul>
+
+      <h3>Wiring Overview</h3>
+      <div class="wiring">
+        <!-- Inline SVG simple wiring diagram -->
+        <svg viewBox="0 0 800 220" class="wiring-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="240" height="200" rx="8" fill="#03130b" stroke="#054" />
+          <text x="30" y="40" fill="#0f9" font-family="monospace" font-size="14">Arduino UNO</text>
+          <line x1="250" y1="40" x2="380" y2="40" stroke="#044" stroke-width="2" />
+          <g transform="translate(380,10)">
+            <rect width="380" height="200" rx="6" fill="#03130b" stroke="#054" />
+            <text x="12" y="30" fill="#0f9" font-family="monospace" font-size="14">Sensors</text>
+            <text x="12" y="60" fill="#7ff" font-family="monospace">DHT22 — Temp/Humidity — A0</text>
+            <text x="12" y="90" fill="#7ff" font-family="monospace">MQ2 — Gas — A1</text>
+            <text x="12" y="120" fill="#7ff" font-family="monospace">LDR — Light — A2</text>
+            <text x="12" y="150" fill="#7ff" font-family="monospace">HC-SR04 — Trig/Echo — D8/D9</text>
+            <text x="12" y="180" fill="#7ff" font-family="monospace">PIR — Motion — D7</text>
+          </g>
+        </svg>
+      </div>
+
+      <h3>Pin Summary</h3>
+      <pre class="pin-list">DHT22: A0
+MQ2: A1
+LDR: A2
+HC-SR04 Trig: D8  Echo: D9
+PIR: D7
+Red/Yellow/White LEDs: D3/D4/D5</pre>
+    </section>
+
+    <section id="live" class="page hidden">
+      <h2>Live Data</h2>
+      <div class="controls">
+        <button id="fetchBtn" class="btn">Fetch Sensor Data</button>
+      </div>
+
+      <div class="data-grid">
+        <div class="card"><h4>Temp</h4><div id="temp">-- °C</div></div>
+        <div class="card"><h4>Humidity</h4><div id="humidity">-- %</div></div>
+        <div class="card"><h4>Light Level</h4><div id="light">--</div></div>
+        <div class="card"><h4>Gas Level</h4><div id="gas">--</div></div>
+        <div class="card"><h4>Distance</h4><div id="distance">-- cm</div></div>
+        <div class="card"><h4>Motion</h4><div id="motion">--</div></div>
+      </div>
+
+      <div class="alerts-log">
+        <h4>Alerts</h4>
+        <ul id="alertsList"></ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">Multi-Sensor Environmental &amp; Security Node</footer>
+</body>
+</html>
